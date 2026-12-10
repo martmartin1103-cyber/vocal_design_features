@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Visualiseur de voix — POC</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <canvas id="viz"></canvas>
+      <div id="gallery" hidden></div>
+
+      <header class="topbar">
+        <div id="title">Choisissez une source audio →</div>
+        <div class="top-actions">
+          <button id="btnGallery" title="Comparer tous les presets en direct">▦ Comparer</button>
+          <button id="btnFullscreen" title="Plein écran">⛶</button>
+          <button id="btnPanel" title="Afficher/masquer les réglages">⚙</button>
+        </div>
+      </header>
+
+      <video id="media" playsinline preload="metadata"></video>
+      <div id="dropHint">Déposez un fichier audio ou vidéo</div>
+
+      <div class="player" id="player">
+        <div class="player-row small">
+          <button id="btnRate" title="Vitesse de lecture">1x</button>
+          <span id="sourceLabel" class="muted">Aucune source</span>
+        </div>
+        <div class="player-row">
+          <span id="tCur">0:00</span>
+          <input id="seek" type="range" min="0" max="1000" value="0" />
+          <span id="tDur">0:00</span>
+        </div>
+        <div class="player-row">
+          <button id="btnBack" class="round" title="-10 s">↺10</button>
+          <button id="btnPlay" class="round big" title="Lecture / pause">▶</button>
+          <button id="btnFwd" class="round" title="+10 s">10↻</button>
+        </div>
+      </div>
+    </main>
+
+    <aside id="panel">
+      <section>
+        <h3>Source</h3>
+        <div class="btn-row">
+          <label class="btn primary">📁 Fichier audio/vidéo
+            <input id="fileInput" type="file" accept="audio/*,video/*" hidden />
+          </label>
+          <button id="btnMic" class="btn">🎙 Micro</button>
+          <button id="btnDemo" class="btn">🗣 Voix démo</button>
+        </div>
+        <label class="toggle"><input id="showVideo" type="checkbox" checked /> Afficher la vidéo en vignette</label>
+      </section>
+
+      <section>
+        <h3>Presets</h3>
+        <div id="presetList" class="chips"></div>
+        <div class="btn-row">
+          <button id="btnSavePreset" class="btn">💾 Sauver comme preset</button>
+          <button id="btnRandom" class="btn">🎲 Aléatoire</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>Design</h3>
+        <div id="designList" class="chips"></div>
+        <p id="designDesc" class="muted"></p>
+      </section>
+
+      <section>
+        <h3>Couleurs</h3>
+        <div id="colorList" class="colors"></div>
+        <div class="row">
+          <label>Fond</label>
+          <input id="bgColor" type="color" />
+        </div>
+      </section>
+
+      <section>
+        <h3>Réglages du design</h3>
+        <div id="designParams"></div>
+      </section>
+
+      <section>
+        <h3>Réglages généraux</h3>
+        <div id="commonParams"></div>
+      </section>
+
+      <section>
+        <h3>Configuration (JSON)</h3>
+        <div class="btn-row">
+          <button id="btnCopy" class="btn">📋 Copier</button>
+          <button id="btnExport" class="btn">⬇ Exporter</button>
+          <label class="btn">⬆ Importer<input id="importInput" type="file" accept="application/json,.json" hidden /></label>
+          <button id="btnReset" class="btn">↺ Réinitialiser</button>
+        </div>
+        <textarea id="jsonBox" spellcheck="false" rows="8"></textarea>
+        <button id="btnApplyJson" class="btn">Appliquer le JSON</button>
+      </section>
+    </aside>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- Noyau -->
+  <script src="js/core.js"></script>
+  <script src="js/audio.js"></script>
+  <!-- Designs (un fichier = un design, il suffit d'en ajouter un ici) -->
+  <script src="js/designs/ribbon.js"></script>
+  <script src="js/designs/sine.js"></script>
+  <script src="js/designs/bars.js"></script>
+  <script src="js/designs/orb.js"></script>
+  <script src="js/designs/scope.js"></script>
+  <script src="js/designs/pills.js"></script>
+  <script src="js/designs/aura.js"></script>
+  <!-- Presets + interface -->
+  <script src="js/presets.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
