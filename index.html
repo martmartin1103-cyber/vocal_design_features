@@ -2,8 +2,9 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Visualiseur de voix — POC</title>
+  <meta name="claude:search" content="Visualiseur audio qui transforme une voix, un MP3 ou une vidéo en onde lumineuse animée. On charge un fichier ou une voix de démo, puis on choisit et personnalise le design : ruban lumineux, ondes, égaliseur, orbe, oscilloscope, pilules, aura. Fond sombre, dégradés bleu-violet, panneau de réglages et galerie de comparaison des presets." />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -59,7 +60,8 @@
         <h3>Presets</h3>
         <div id="presetList" class="chips"></div>
         <div class="btn-row">
-          <button id="btnSavePreset" class="btn">💾 Sauver comme preset</button>
+          <input id="presetName" class="name-input" placeholder="Nom du preset…" />
+          <button id="btnSavePreset" class="btn">💾 Sauver</button>
           <button id="btnRandom" class="btn">🎲 Aléatoire</button>
         </div>
       </section>

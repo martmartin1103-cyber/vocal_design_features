@@ -233,8 +233,8 @@
 
   /* ---------- Presets utilisateur ---------- */
   $('btnSavePreset').onclick = () => {
-    const name = prompt('Nom du preset :', 'Mon design ' + (userPresets.length + 1));
-    if (!name) return;
+    const name = $('presetName').value.trim() || 'Mon design ' + (userPresets.length + 1);
+    $('presetName').value = '';
     userPresets = userPresets.filter((p) => p.name !== name);
     userPresets.push({ name, config: VV.compactConfig(config) });
     save(LS_PRESETS, userPresets);
